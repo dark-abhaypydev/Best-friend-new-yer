@@ -788,11 +788,11 @@
       <div class="sky-tip">Tip: Empty sky pe kahin bhi tap karke fireworks chalao 🎇</div>
     </section>
 
-    <!-- Dosti Shayari -->
+    <!-- Bestie Shayari -->
     <section class="glass-card reveal">
-      <div class="section-tag">✦ Cute Lines &amp; Shayari ✦</div>
+      <div class="section-tag" id="shayari-section-tag">✦ Starlight Pack • Bestie Shayari ✦</div>
       <h2 class="section-title">Kuch Lines Sirf Tumhare Liye</h2>
-      <p class="section-lead">Next dabao — thodi tareef hai, thoda cute flirt, aur full bestie energy 😉</p>
+      <p class="section-lead">Upar se theme badlo — har theme pe alag-alag bestie shayari khulegi 😉</p>
 
       <div class="shayari-box">
         <div class="shayari-text" id="shayari-text"></div>
@@ -801,7 +801,7 @@
 
       <div class="controls-row">
         <button class="btn-ghost" id="prev-shayari">← Prev</button>
-        <span class="counter" id="shayari-counter">1 / 12</span>
+        <span class="counter" id="shayari-counter">1 / 4</span>
         <button class="btn-ghost" id="next-shayari">Next →</button>
         <button class="btn-ghost" id="shuffle-shayari">🎲 Random</button>
         <button class="btn-ghost" id="copy-shayari" style="border-color:rgba(253,230,138,0.4);color:var(--accent-2);">📋 Copy</button>
@@ -957,6 +957,7 @@
           tag.textContent = THEME_LINES[th] || THEME_LINES.starlight;
           tag.classList.remove('swap');
         }, 200);
+        if (typeof switchShayariPack === 'function') switchShayariPack(th);
         launchFirework(cw * (0.28 + Math.random() * 0.44), ch * 0.14);
       });
     });
@@ -1236,92 +1237,134 @@
     }, { threshold: 0.14 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-    // ---------- 12 Rhyming Bestie × Foodie × Cute-Flirt Shayari ----------
-    const SHAYARI = [
-      {
-        tag: 'Foodie Bestie',
-        text: 'Naya saal aaya hai, chalo jashn manaate hain,\nBaatein thodi kam, pehle kuch kha ke aate hain!\nWaise bill dekh ke mujhe roz chakkar aata hai,\nPar tum muskura ke khao, toh dil khush ho jaata hai! 😂✨'
-      },
-      {
-        tag: 'Bhukkad Queen',
-        text: 'Khane pe le chalo toh tum rukti nahi ho,\nMomos ho ya pizza, kuch chhodti nahi ho!\nPar sach bolun toh ye aadat sabse pyaari lagti hai,\nThodi si bhukkad ho, par meri sabse nyaari lagti hai! 🍕😉'
-      },
-      {
-        tag: 'Dil Aur Bill',
-        text: '2026 me aadha budget tumpe lutaya hai,\n"Halka khaayein?" bolke tumne poora menu udaaya hai!\nPar 2027 me bhi apni yaari pakki rahegi,\nBill mera sahi, bas tumhari smile chamakti rahegi! 💸😄'
-      },
-      {
-        tag: 'Kal Se Diet',
-        text: '"Kal se diet pakka!" ye har hafte ka naara hai,\nGolgappe dikhte hi har plan bechaara haara hai!\nPhir bhi itni cute ho, kisi ki nazar na lag jaaye,\n2027 me tera swag aur glow dono badh jaaye! 😌✨'
-      },
-      {
-        tag: 'Smile Ka Jadoo',
-        text: 'Taaron ki chamak se zyada tumhari smile ka asar hai,\nEk baar hans do toh saara gussa be-asar hai!\nNaya saal mubarak meri cute si shararat ko,\nSabse pyaara chehra aur sabse khaas nazar hai! 🌟'
-      },
-      {
-        tag: 'Momos Therapy',
-        text: 'Gussa hoke block karogi toh mana hi loonga,\nThoda sa flirt karke tumhe hansa hi loonga!\nAur agar phir bhi na maano, toh aakhiri hathiyaar hai —\nEk plate momos rakhke, dil jeet hi loonga! 🥟😉'
-      },
-      {
-        tag: 'Asli Yaari',
-        text: 'Duniya bhatakti rahi kisi khaas ke sahaare me,\nMujhe tum mili aur sab set hua ek ishaare me!\nLadaai bhi karte hain, phir turant maan jaate hain,\nBina matlab hans-hans ke har gham bhula jaate hain! 🤝'
-      },
-      {
-        tag: 'Extra Cheese',
-        text: 'Baaki duniya shayad mehenge gift ki zid karti hogi,\nMeri bestie bas extra cheese ki fariyaad karti hogi!\nKoi na, 2027 me har craving poori hogi,\nBas waada karo apni dosti kabhi na adhoori hogi! 🧀😄'
-      },
-      {
-        tag: 'Sardi & Chai',
-        text: 'Sardi ka mausam ho aur haath me garam chai ho,\nSaamne tum baithi ho aur sirf apni bakwaas chhaai ho!\nNa duniya ki fikar ho, na phone ka shor koi,\nTum jaise paas ho toh kami na lage mujhe koi! ☕✨'
-      },
-      {
-        tag: 'Aaine Se Poochho',
-        text: 'Aaine se pooch lena kitna noor hai tum me,\nThodi si zidd, aur pyaara sa guroor hai tum me!\nItna khaa ke bhi jo itni khoobsurat dikhti ho,\nSacchi, koi na koi jaadu zaroor hai tum me! 😉🔥'
-      },
-      {
-        tag: 'Raat Wali Baatein',
-        text: 'Raat ke baarah baje jo "ek baat bataun?" aata hai,\nUske baad neend ko bhi pata nahi chalta hai!\nWahi faltu gossiping meri favourite yaadein hain,\n2027 me bhi yahi apni saari iraadein hain! 🌙✨'
-      },
-      {
-        tag: 'Grand 2027 Wish',
-        text: 'Khushiyon ki baarish ho, har din celebration ho,\nSapne saare poore hon, zero koi tension ho!\nHappy New Year 2027, meri pyaari foodie dost —\nTreat hamesha meri, aur hassi tera promotion ho! 🎆❤️'
-      }
-    ];
+    // ---------- Theme-Wise Rhyming Bestie Shayari Packs (4 Themes × 4 = 16!) ----------
+    const PACK_LABELS = {
+      starlight: '✦ Starlight Pack • Bestie Shayari ✦',
+      campfire: '✦ Campfire Pack • Foodie Bestie ✦',
+      forest: '✦ Forest Pack • Chill & Chai ✦',
+      royal: '✦ Rose Pack • Cute Flirt ✦'
+    };
 
+    const SHAYARI_PACKS = {
+      starlight: [
+        {
+          tag: 'Night Sky Vibe',
+          text: 'Raat ke baarah baje jo "ek baat bataun?" aata hai,\nUske baad neend ko bhi pata nahi chalta hai!\nWahi faltu gossiping meri favourite yaadein hain,\nHappy New Year 2027, meri pyaari bestie — yahi iraadein hain! 🌙✨'
+        },
+        {
+          tag: 'Starlight Smile',
+          text: 'Taaron ki chamak se zyada tumhari smile ka asar hai,\nEk baar hans do toh saara gussa be-asar hai!\nNaya saal mubarak meri cute si bestie ko,\nSabse pyaara chehra aur sabse khaas nazar hai! 🌟'
+        },
+        {
+          tag: 'Bestie Bond',
+          text: 'Duniya bhatakti rahi kisi khaas ke sahaare me,\nMujhe bestie mili aur sab set hua ek ishaare me!\nLadaai bhi karte hain, phir turant maan jaate hain,\nBina matlab hans-hans ke har gham bhula jaate hain! 🤝✨'
+        },
+        {
+          tag: '2027 Fireworks',
+          text: 'Khushiyon ki baarish ho, har din celebration ho,\nSapne saare poore hon, zero koi tension ho!\nHappy New Year 2027, meri favourite bestie —\nTreat hamesha meri, aur hassi tumhari promotion ho! 🎆'
+        }
+      ],
+      campfire: [
+        {
+          tag: 'Bhukkad Queen',
+          text: 'Khane pe le chalo toh tum rukti nahi ho,\nMomos ho ya pizza, kuch chhodti nahi ho!\nPar sach bolun toh ye aadat sabse pyaari lagti hai,\nThodi si bhukkad ho, par meri bestie sabse nyaari lagti hai! 🍕😂'
+        },
+        {
+          tag: 'Dil Aur Bill',
+          text: '2026 me aadha budget tumpe lutaya hai,\n"Halka khaayein?" bolke tumne poora menu udaaya hai!\nPar 2027 me bhi apni yaari pakki rahegi,\nBill mera sahi, bas meri bestie chamakti rahegi! 💸😄'
+        },
+        {
+          tag: 'Kal Se Diet',
+          text: '"Kal se diet pakka!" ye har hafte ka naara hai,\nGolgappe dikhte hi har plan bechaara haara hai!\nPhir bhi itni cute ho bestie, nazar na lag jaaye,\n2027 me tera swag aur taste dono badh jaaye! 😌'
+        },
+        {
+          tag: 'Extra Cheese',
+          text: 'Baaki duniya shayad mehenge gift ki zid karti hogi,\nMeri bestie bas extra cheese ki fariyaad karti hogi!\nKoi na, 2027 me har craving poori hogi,\nBas waada karo ye bestie wali bonding kabhi na adhoori hogi! 🧀😉'
+        }
+      ],
+      forest: [
+        {
+          tag: 'Sardi & Chai',
+          text: 'Sardi ka mausam ho aur haath me garam chai ho,\nSaamne meri bestie ho aur sirf bakwaas chhaai ho!\nNa duniya ki fikar ho, na phone ka shor koi,\nTum jaise paas ho toh kami na lage mujhe koi! ☕🌲'
+        },
+        {
+          tag: 'Pure Peace',
+          text: 'Shor-sharabe se door, ek shant si shaam ho,\nHaath me garma-garam chai aur hothon pe tera naam ho!\nHar saal yuhi sukoon mile bestie tumhare saath me,\nKhushiyan khilti rahein bas tumhari har ek baat me! 🍃✨'
+        },
+        {
+          tag: 'Zero Drama',
+          text: 'Saal badal jaata hai, mausam bhi badal jaata hai,\nBas asli bestie ka saath kabhi na badal paata hai!\n2027 me thoda kam stress aur zyada aaram ho,\nJo bhi chaho tum, woh har cheez tumhare naam ho! 🌿'
+        },
+        {
+          tag: 'Pahad & Maggi',
+          text: 'Iss saal sirf WhatsApp pe plan banana mana hai,\nPahadon pe baith ke Maggi bestie sang khaana hai!\nWahi thandi hawa, wahi be-matlab hassi hogi,\n2027 ki yaadein ab sach me class-y hongi! 🏔️🍜'
+        }
+      ],
+      royal: [
+        {
+          tag: 'Aaine Se Poochho',
+          text: 'Aaine se pooch lena kitna noor hai tum me,\nThodi si zidd, aur pyaara sa guroor hai tum me!\nItna khaa ke bhi jo itni khoobsurat dikhti ho bestie,\nSacchi, koi na koi jaadu zaroor hai tum me! 🌹😉'
+        },
+        {
+          tag: 'Momos Therapy',
+          text: 'Gussa hoke block karogi toh mana hi loonga,\nThoda sa flirt karke bestie tumhe hansa hi loonga!\nAur agar phir bhi na maano, toh aakhiri hathiyaar hai —\nEk plate momos rakhke, dil jeet hi loonga! 🥟❤️'
+        },
+        {
+          tag: 'Cute Alert',
+          text: 'Gulaab bhi sharma jaaye jab tum muskurati ho,\nKhane ke naam pe sabse pehle bhag ke aati ho!\nMeri bestie ho par nazar hat-ti nahi hai,\nTum jaisi pyaari si aadat kahin milti nahi hai! 🌹✨'
+        },
+        {
+          tag: 'Foodie Date',
+          text: 'Naya saal aaya hai, chalo jashn manaate hain,\nBaatein thodi kam, pehle kuch kha ke aate hain!\nWaise bill dekh ke mujhe roz chakkar aata hai,\nPar tum muskura ke khao bestie, dil khush ho jaata hai! 💖😄'
+        }
+      ]
+    };
+
+    let activePackKey = 'starlight';
+    let currentPack = SHAYARI_PACKS.starlight;
     let sIdx = 0;
+    const sSecTag = document.getElementById('shayari-section-tag');
     const sText = document.getElementById('shayari-text');
     const sTag = document.getElementById('shayari-tag');
     const sCount = document.getElementById('shayari-counter');
 
     function setShayari(i, anim = true) {
-      sIdx = (i + SHAYARI.length) % SHAYARI.length;
-      const item = SHAYARI[sIdx];
+      sIdx = (i + currentPack.length) % currentPack.length;
+      const item = currentPack[sIdx];
       if (!anim) {
         sText.textContent = item.text;
         sTag.textContent = `✦ ${item.tag} ✦`;
-        sCount.textContent = `${sIdx + 1} / ${SHAYARI.length}`;
+        sCount.textContent = `${sIdx + 1} / ${currentPack.length}`;
         return;
       }
       sText.classList.add('swap');
       setTimeout(() => {
         sText.textContent = item.text;
         sTag.textContent = `✦ ${item.tag} ✦`;
-        sCount.textContent = `${sIdx + 1} / ${SHAYARI.length}`;
+        sCount.textContent = `${sIdx + 1} / ${currentPack.length}`;
         sText.classList.remove('swap');
       }, 180);
     }
+
+    function switchShayariPack(theme) {
+      activePackKey = SHAYARI_PACKS[theme] ? theme : 'starlight';
+      currentPack = SHAYARI_PACKS[activePackKey];
+      sSecTag.textContent = PACK_LABELS[activePackKey];
+      setShayari(0, true);
+    }
+
     setShayari(0, false);
 
     document.getElementById('prev-shayari').addEventListener('click', () => { setShayari(sIdx - 1); playTone(392, 0.02, 0.4); });
     document.getElementById('next-shayari').addEventListener('click', () => { setShayari(sIdx + 1); playTone(440, 0.02, 0.4); });
     document.getElementById('shuffle-shayari').addEventListener('click', () => {
-      let n = Math.floor(Math.random() * SHAYARI.length);
-      if (n === sIdx) n = (n + 1) % SHAYARI.length;
+      let n = Math.floor(Math.random() * currentPack.length);
+      if (n === sIdx) n = (n + 1) % currentPack.length;
       setShayari(n);
       playTone(523.25, 0.025, 0.45);
     });
     document.getElementById('copy-shayari').addEventListener('click', () => {
-      navigator.clipboard?.writeText(SHAYARI[sIdx].text)
+      navigator.clipboard?.writeText(currentPack[sIdx].text)
         .then(() => showToast('Shayari copied! 📋'))
         .catch(() => showToast('Manually copy kar lo!'));
     });
@@ -1377,7 +1420,7 @@
     // WhatsApp Share
     document.getElementById('share-wa-btn').addEventListener('click', () => {
       const link = location.href.startsWith('http') ? `\n\n${location.href}` : '';
-      const msg = encodeURIComponent(`Happy New Year 2027, Bestie! ✨😉\n\n${SHAYARI[sIdx].text}${link}`);
+      const msg = encodeURIComponent(`Happy New Year 2027, Bestie! ✨😉\n\n${currentPack[sIdx].text}${link}`);
       window.open(`https://wa.me/?text=${msg}`, '_blank', 'noopener');
     });
 
