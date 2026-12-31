@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2027 // BESTIE ISSUE #01 — Happy New Year!</title>
+  <meta name="description" content="A bold, vibrant New Year 2027 Best Friend Zine packed with dosti shayari, thoughts, stamp pact &amp; sky fireworks!" />
+  <meta name="theme-color" content="#12100e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ============ 4 COMPLETELY NEW POSTER / ZINE THEMES ============ */
+    :root, body[data-theme="pop"] {
+      --bg: #110f0d;
+      --bg-grid: rgba(255, 196, 46, 0.06);
+      --surface: #1b1714;
+      --surface-2: #241e19;
+      --ink: #fff7e6;
+      --ink-muted: #c9beab;
+      --border: #3d332a;
+      --hard-shadow: #ffc42e;
+      --accent: #ffc42e;     /* Marigold */
+      --accent-2: #ff4d2d;   /* Vermilion */
+      --accent-3: #20e3b2;   /* Mint */
+      --accent-ink: #120d08;
+      --card-pop-1: #ffc42e;
+      --card-pop-2: #ff4d2d;
+      --card-pop-3: #20e3b2;
+      --card-pop-4: #fff7e6;
+      --ticker-bg: #ffc42e;
+      --ticker-ink: #120d08;
+      --dock-bg: rgba(20, 16, 13, 0.92);
+    }
+
+    body[data-theme="zine"] {
+      --bg: #f6efe2;
+      --bg-grid: rgba(17, 17, 17, 0.065);
+      --surface: #fffdf7;
+      --surface-2: #efe5d3;
+      --ink: #121212;
+      --ink-muted: #4b463d;
+      --border: #121212;
+      --hard-shadow: #121212;
+      --accent: #ff4d2d;
+      --accent-2: #1d4ed8;
+      --accent-3: #facc15;
+      --accent-ink: #ffffff;
+      --card-pop-1: #facc15;
+      --card-pop-2: #ff4d2d;
+      --card-pop-3: #1d4ed8;
+      --card-pop-4: #10b981;
+      --ticker-bg: #121212;
+      --ticker-ink: #facc15;
+      --dock-bg: rgba(255, 253, 247, 0.94);
+    }
+
+    body[data-theme="acid"] {
+      --bg: #080b07;
+      --bg-grid: rgba(200, 255, 0, 0.06);
+      --surface: #11160f;
+      --surface-2: #182016;
+      --ink: #f4ffe0;
+      --ink-muted: #a6b891;
+      --border: #2e3b27;
+      --hard-shadow: #c8ff00;
+      --accent: #c8ff00;
+      --accent-2: #00f0ff;
+      --accent-3: #ff2e93;
+      --accent-ink: #080b07;
+      --card-pop-1: #c8ff00;
+      --card-pop-2: #00f0ff;
+      --card-pop-3: #ff2e93;
+      --card-pop-4: #f4ffe0;
+      --ticker-bg: #c8ff00;
+      --ticker-ink: #080b07;
+      --dock-bg: rgba(12, 16, 11, 0.94);
+    }
+
+    body[data-theme="goa"] {
+      --bg: #051e26;
+      --bg-grid: rgba(46, 196, 182, 0.07);
+      --surface: #0a2c38;
+      --surface-2: #103a49;
+      --ink: #fdf6e3;
+      --ink-muted: #9ec4cc;
+      --border: #1e5669;
+      --hard-shadow: #ff9f1c;
+      --accent: #ff9f1c;
+      --accent-2: #2ec4b6;
+      --accent-3: #ffbf69;
+      --accent-ink: #051e26;
+      --card-pop-1: #ff9f1c;
+      --card-pop-2: #2ec4b6;
+      --card-pop-3: #ffbf69;
+      --card-pop-4: #fdf6e3;
+      --ticker-bg: #2ec4b6;
+      --ticker-ink: #041b22;
+      --dock-bg: rgba(5, 30, 38, 0.94);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 36px 36px;
+      color: var(--ink);
+      overflow-x: hidden;
+      transition: background-color 0.45s ease, color 0.35s ease;
+    }
+    body.locked { overflow: hidden; height: 100vh; height: 100dvh; }
+
+    /* Fireworks & Rocket FX Layer — full viewport above background, below dock/modals */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 25;
+      pointer-events: none;
+    }
+
+    /* ============ FULL-SCREEN POSTER ENTRY GATE ============ */
+    #gate {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.72s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.5s ease, visibility 0.72s ease;
+    }
+    #gate.exit {
+      transform: translateY(-102%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .gate-strip {
+      background: var(--ticker-bg);
+      color: var(--ticker-ink);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 2px solid var(--border);
+    }
+    .gate-strip.bottom { border-bottom: none; border-top: 2px solid var(--border); }
+    .strip-track {
+      display: inline-block;
+      animation: marquee 18s linear infinite;
+    }
+    .gate-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 20px;
+      gap: 18px;
+    }
+    .issue-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 2px solid var(--border);
+      background: var(--accent-2);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transform: rotate(-2deg);
+      box-shadow: 4px 4px 0 var(--hard-shadow);
+    }
+    .gate-mega {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3.4rem, 15vw, 7.6rem);
+      line-height: 0.9;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+    .gate-mega span {
+      display: inline-block;
+      color: var(--accent);
+      text-shadow: 4px 4px 0 var(--accent-2);
+    }
+    .gate-sub {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.5rem, 5vw, 2.2rem);
+      color: var(--ink-muted);
+      max-width: 460px;
+    }
+    .btn-brutal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 30px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+      background: var(--accent);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 6px 6px 0 var(--accent-2);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      text-decoration: none;
+    }
+    .btn-brutal:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--accent-2); }
+    .btn-brutal:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--accent-2); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 3px 3px 0 var(--hard-shadow);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      text-decoration: none;
+    }
+    .btn-outline:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--hard-shadow); }
+    .btn-outline:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--hard-shadow); }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ============ MAIN SHELL ============ */
+    .page-wrap {
+      position: relative;
+      z-index: 10;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 18px calc(120px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 54px;
+    }
+
+    /* Slim Magazine Header */
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--border);
+    }
+    .brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 12px; height: 12px; border-radius: 3px;
+      background: var(--accent-2);
+      transform: rotate(15deg);
+      display: inline-block;
+    }
+    .theme-switch {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .t-chip {
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .t-chip.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--ink);
+      box-shadow: 2px 2px 0 var(--accent-2);
+    }
+
+    /* ============ HERO: ASYMMETRICAL POSTER + BOARDING PASS ============ */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.28fr 0.72fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    .hero-left { display: flex; flex-direction: column; gap: 16px; }
+    .eyebrow-badge {
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--accent-3);
+      color: #08120e;
+      font-weight: 700;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 2px solid var(--border);
+      transform: rotate(-1.5deg);
+    }
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 8.8vw, 5.4rem);
+      font-weight: 800;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+    }
+    .hero-title .hl {
+      color: var(--accent);
+      text-shadow: 4px 4px 0 var(--accent-2);
+      display: inline-block;
+    }
+    .hero-note {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.45rem, 4vw, 1.95rem);
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .hero-desc {
+      color: var(--ink-muted);
+      font-size: 1rem;
+      line-height: 1.68;
+      max-width: 540px;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    /* Boarding Pass Ticket */
+    .ticket {
+      background: var(--surface);
+      border: 2.5px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 8px 8px 0 var(--hard-shadow);
+      overflow: hidden;
+      transform: rotate(1.8deg);
+      transition: transform 0.25s ease;
+    }
+    .ticket:hover { transform: rotate(0deg) translateY(-4px); }
+    .ticket-top {
+      background: var(--accent-2);
+      color: #fff;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+    }
+    .ticket-body {
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .route {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .route-yr {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .route-line {
+      flex: 1;
+      height: 2px;
+      border-top: 2px dashed var(--ink-muted);
+      position: relative;
+    }
+    .ticket-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      font-size: 0.78rem;
+    }
+    .meta-cell small { display: block; color: var(--ink-muted); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .meta-cell strong { font-weight: 700; font-size: 0.9rem; }
+    .ticket-stub {
+      border-top: 2px dashed var(--border);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-2);
+    }
+    .barcode {
+      display: flex;
+      gap: 2px;
+      height: 26px;
+      align-items: stretch;
+    }
+    .barcode i { display: block; background: var(--ink); }
+
+    /* Marquee Divider Tape */
+    .tape {
+      margin: -18px -18px 0;
+      background: var(--ticker-bg);
+      color: var(--ticker-ink);
+      border-top: 2.5px solid var(--ink);
+      border-bottom: 2.5px solid var(--ink);
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      transform: rotate(-1.1deg);
+    }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .sec-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 4px;
+    }
+    .sec-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.7rem, 4.8vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    /* ============ SHAYARI POSTCARD + INDEX SPLIT ============ */
+    .shayari-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    @media (max-width: 780px) {
+      .shayari-layout { grid-template-columns: 1fr; }
+    }
+    .postcard {
+      background: var(--surface);
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 8px 8px 0 var(--accent);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 290px;
+      position: relative;
+    }
+    .pc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pc-num {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--accent-2);
+      color: #fff;
+    }
+    .pc-stamp {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1.5px dashed var(--accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      transform: rotate(3deg);
+    }
+    .pc-text {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.65rem, 4.4vw, 2.2rem);
+      line-height: 1.38;
+      color: var(--ink);
+      white-space: pre-line;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .pc-text.fade { opacity: 0; transform: translateY(8px); }
+    .pc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .shayari-index {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 310px;
+      overflow-y: auto;
+    }
+    .idx-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+    .idx-item:hover { border-color: var(--accent); }
+    .idx-item.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--ink);
+      box-shadow: 3px 3px 0 var(--accent-2);
+    }
+    .idx-item span.n { font-family: 'Syne', sans-serif; font-weight: 800; opacity: 0.7; font-size: 0.76rem; }
+
+    /* ============ ASYMMETRICAL BENTO THOUGHTS GRID ============ */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+    .b-card {
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
+      padding: 22px 20px;
+      background: var(--surface);
+      box-shadow: 6px 6px 0 var(--hard-shadow);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .b-card:hover { transform: translate(-2px, -3px); box-shadow: 8px 9px 0 var(--hard-shadow); }
+    .b-card:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--hard-shadow); }
+
+    .b-span-7 { grid-column: span 7; }
+    .b-span-5 { grid-column: span 5; }
+    .b-span-4 { grid-column: span 4; }
+    .b-span-8 { grid-column: span 8; }
+    @media (max-width: 760px) {
+      .b-span-7, .b-span-5, .b-span-4, .b-span-8 { grid-column: span 12; }
+    }
+
+    .b-pop-accent { background: var(--accent); color: var(--accent-ink); box-shadow: 6px 6px 0 var(--accent-2); }
+    .b-pop-accent2 { background: var(--accent-2); color: #fff; box-shadow: 6px 6px 0 var(--accent); }
+    .b-pop-accent3 { background: var(--accent-3); color: #071512; box-shadow: 6px 6px 0 var(--ink); }
+    body[data-theme="zine"] .b-pop-accent3 { color: #061411; }
+
+    .b-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .b-big {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+    }
+    .b-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.28rem;
+      font-weight: 800;
+    }
+    .b-card p { font-size: 0.92rem; line-height: 1.56; opacity: 0.92; }
+    .b-tap { font-size: 0.72rem; font-weight: 700; opacity: 0.72; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    /* ============ RUBBER-STAMP DOSTI PACT ============ */
+    .pact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 640px) { .pact-grid { grid-template-columns: 1fr; } }
+
+    .stamp-card {
+      position: relative;
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 18px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      overflow: hidden;
+      min-height: 108px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .stamp-card:hover { border-color: var(--accent); }
+    .stamp-card.stamped {
+      border-color: var(--accent-3);
+      background: var(--surface-2);
+      box-shadow: 5px 5px 0 var(--accent-3);
+    }
+    .stamp-card strong { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 800; }
+    .stamp-card span { font-size: 0.86rem; color: var(--ink-muted); line-height: 1.45; }
+    .rubber-stamp {
+      position: absolute;
+      right: 14px;
+      top: 12px;
+      padding: 4px 10px;
+      border: 2.5px solid var(--accent-3);
+      color: var(--accent-3);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      border-radius: 6px;
+      transform: rotate(-10deg) scale(1.8);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .stamp-card.stamped .rubber-stamp {
+      opacity: 1;
+      transform: rotate(-10deg) scale(1);
+    }
+    .pact-progress {
+      margin-top: 16px;
+      height: 12px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .pact-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      transition: width 0.35s ease;
+    }
+
+    /* ============ ROCKET GOAL LAUNCHER PAD ============ */
+    .launch-pad {
+      background: var(--surface);
+      border: 2.5px solid var(--ink);
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 8px 8px 0 var(--accent-2);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .vibe-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .v-tag {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .v-tag.active {
+      background: var(--accent-2);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .launch-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .launch-input {
+      flex: 1 1 240px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 500;
+      outline: none;
+    }
+    .launch-input:focus { border-color: var(--accent); }
+    .launch-log {
+      font-family: 'Caveat', cursive;
+      font-size: 1.4rem;
+      color: var(--accent);
+      min-height: 28px;
+    }
+    .launch-note { font-size: 0.76rem; color: var(--ink-muted); }
+
+    /* ============ FOOTER BANNER ============ */
+    .finale-banner {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 26px;
+      padding: 34px 26px;
+      box-shadow: 9px 9px 0 var(--accent-2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .finale-banner h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.75rem, 5vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.02;
+      margin-bottom: 6px;
+    }
+    .finale-banner p { font-size: 0.98rem; font-weight: 500; max-width: 480px; }
+    .finale-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-dark {
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 2.5px solid #121212;
+      background: #121212;
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.28);
+    }
+    .btn-dark:hover { transform: translate(-1px, -1px); }
+
+    .credits {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ============ FLOATING BOTTOM DOCK ============ */
+    .dock {
+      position: fixed;
+      left: 50%;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: var(--dock-bg);
+      border: 2px solid var(--ink);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 4px 4px 0 var(--accent);
+      backdrop-filter: blur(12px);
+      max-width: calc(100vw - 20px);
+    }
+    .dock a, .dock button {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .dock a:hover, .dock button:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .dock .dock-boom {
+      background: var(--accent-2);
+      color: #fff;
+    }
+    .dock .dock-boom:hover { background: var(--accent); color: var(--accent-ink); }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(0, 0, 0, 0.72);
+    }
+    .modal.open { display: flex; }
+    .award-card {
+      width: min(440px, 100%);
+      background: var(--surface);
+      border: 3px solid var(--ink);
+      border-radius: 26px;
+      padding: 32px 24px;
+      box-shadow: 10px 10px 0 var(--accent);
+      text-align: center;
+      position: relative;
+    }
+    .award-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin: 8px 0;
+    }
+    .award-strip {
+      margin: 14px 0 20px;
+      padding: 16px;
+      border-radius: 14px;
+      border: 2px dashed var(--accent-2);
+      background: var(--surface-2);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 400;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: var(--bg);
+      font-weight: 700;
+      font-size: 0.82rem;
+      border: 2px solid var(--accent);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 520px) {
+      .page-wrap { padding: 20px 14px calc(108px + env(safe-area-inset-bottom)); gap: 40px; }
+      .tape { margin: -10px -14px 0; }
+      .dock a, .dock button { padding: 7px 9px; font-size: 0.72rem; }
+      .hide-xs { display: none; }
+      .finale-banner { padding: 26px 20px; }
+    }
+  </style>
+</head>
+<body data-theme="pop" class="locked">
+  <canvas id="fx-canvas"></canvas>
+  <div class="toast" id="toast"></div>
+
+  <!-- ============ FULL-SCREEN POSTER ENTRY GATE ============ -->
+  <div id="gate" role="dialog" aria-label="Open Bestie 2027 Zine">
+    <div class="gate-strip"><div class="strip-track">★ HAPPY NEW YEAR 2027 ★ BESTIE EDITION #01 ★ ZERO DRAMA ★ FULL HUSTLE ★ TRIP PENDING ★ REAL YAARI ★ HAPPY NEW YEAR 2027 ★ BESTIE EDITION #01 ★ ZERO DRAMA ★ FULL HUSTLE ★ TRIP PENDING ★ REAL YAARI &nbsp;</div></div>
+
+    <div class="gate-center">
+      <div class="issue-tag">BESTIE ZINE // ISSUE 01</div>
+      <div class="gate-mega">20<span>27</span></div>
+      <div class="gate-sub">Naya saal, wahi purani gang &amp; full-power yaari.</div>
+      <button class="btn-brutal" id="open-gate-btn">Launch 2027 Zine 🎆</button>
+    </div>
+
+    <div class="gate-strip bottom"><div class="strip-track">⚡ TAP ANYWHERE FOR FIREWORKS ⚡ SHAYARI INSIDE ⚡ DOSTI PACT ⚡ BIG 2027 WINS ⚡ PARTY DUE HAI ⚡ TAP ANYWHERE FOR FIREWORKS ⚡ SHAYARI INSIDE ⚡ DOSTI PACT ⚡ BIG 2027 WINS ⚡ PARTY DUE HAI &nbsp;</div></div>
+  </div>
+
+  <!-- ============ MAIN EDITORIAL PAGE ============ -->
+  <div class="page-wrap" id="top">
+    <!-- Magazine Masthead -->
+    <header class="masthead">
+      <div class="brand"><span class="brand-dot"></span> DOSTI.2027 // ZINE</div>
+      <div class="theme-switch" role="group" aria-label="Color themes">
+        <button class="t-chip active" data-theme="pop">Pop</button>
+        <button class="t-chip" data-theme="zine">Light</button>
+        <button class="t-chip" data-theme="acid">Acid</button>
+        <button class="t-chip" data-theme="goa">Goa</button>
+      </div>
+    </header>
+
+    <!-- HERO: Poster + Boarding Pass -->
+    <section class="hero-grid">
+      <div class="hero-left">
+        <div class="eyebrow-badge">★ Official 2027 Drop ★</div>
+        <h1 class="hero-title">HAPPY<br />NEW YEAR<br /><span class="hl">BESTIE!</span></h1>
+        <div class="hero-note" id="theme-tagline">Saal change hua hai, par apni yaari wahi solid OG hai!</div>
+        <p class="hero-desc">
+          2026 ke har random call, har bakwaas joke aur har mushkil din me saath dene ke liye
+          dil se salute. Ye chhota sa digital magazine sirf tere naam — bina kisi cringe ke, full vibe!
+        </p>
+        <div class="hero-cta-row">
+          <button class="btn-brutal" id="hero-boom-btn">Fireworks Show 🎆</button>
+          <a class="btn-outline" href="#shayari">Read Shayari ↓</a>
+        </div>
+      </div>
+
+      <aside class="ticket" aria-label="2027 Friendship Boarding Pass">
+        <div class="ticket-top">
+          <span>BOARDING PASS</span>
+          <span>#OG-2027</span>
+        </div>
+        <div class="ticket-body">
+          <div class="route">
+            <div class="route-yr">2026</div>
+            <div class="route-line"></div>
+            <div style="font-size:1.25rem;">🚀</div>
+            <div class="route-line"></div>
+            <div class="route-yr" style="color:var(--accent);">2027</div>
+          </div>
+          <div class="ticket-meta">
+            <div class="meta-cell"><small>Passenger</small><strong>Best Friend</strong></div>
+            <div class="meta-cell"><small>Class</small><strong>Lifetime VIP</strong></div>
+            <div class="meta-cell"><small>Today</small><strong id="day-stamp">Day 1 / 365</strong></div>
+            <div class="meta-cell"><small>Drama</small><strong>0% Allowed</strong></div>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div class="barcode" aria-hidden="true">
+            <i style="width:3px"></i><i style="width:1px"></i><i style="width:4px"></i><i style="width:2px"></i>
+            <i style="width:1px"></i><i style="width:3px"></i><i style="width:2px"></i><i style="width:4px"></i>
+            <i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:2px"></i>
+          </div>
+          <span style="font-family:'Syne',sans-serif;font-weight:800;font-size:0.78rem;color:var(--accent-2);">NON-STOP FUN</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Diagonal Tape Divider -->
+    <div class="tape" aria-hidden="true">
+      <div class="strip-track">✦ REAL ONES ONLY ✦ NO FAKE VIBES ✦ MORE TRIPS ✦ BIGGER WINS ✦ UNLIMITED CHAI ✦ 2027 = OUR YEAR ✦ REAL ONES ONLY ✦ NO FAKE VIBES ✦ MORE TRIPS ✦ BIGGER WINS ✦ UNLIMITED CHAI ✦ 2027 = OUR YEAR &nbsp;</div>
+    </div>
+
+    <!-- SHAYARI POSTCARD + JUMP INDEX -->
+    <section id="shayari">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Section 01 // Dosti Lines</div>
+          <h2 class="sec-title">New Year Shayari Deck</h2>
+        </div>
+        <button class="btn-outline" id="shuffle-btn">🎲 Random</button>
+      </div>
+
+      <div class="shayari-layout">
+        <div class="postcard">
+          <div class="pc-top">
+            <span class="pc-num" id="pc-num">#01 / 10</span>
+            <span class="pc-stamp" id="pc-stamp">Real Yaari</span>
+          </div>
+          <div class="pc-text" id="pc-text"></div>
+          <div class="pc-actions">
+            <button class="btn-outline" id="prev-btn">← Prev</button>
+            <button class="btn-outline" id="next-btn">Next →</button>
+            <button class="btn-outline" id="copy-btn" style="background:var(--accent);color:var(--accent-ink);border-color:var(--ink);">📋 Copy</button>
+          </div>
+        </div>
+
+        <div class="shayari-index" id="shayari-index" aria-label="All shayari list"></div>
+      </div>
+    </section>
+
+    <!-- ASYMMETRICAL BENTO THOUGHTS -->
+    <section id="bento">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Section 02 // Thoughts</div>
+          <h2 class="sec-title">The 2027 Bestie Bento</h2>
+        </div>
+        <span style="font-size:0.82rem;color:var(--ink-muted);font-weight:600;">Tap any tile to swap vibe ✦</span>
+      </div>
+
+      <div class="bento" id="bento-grid">
+        <div class="b-card b-span-7 b-pop-accent" data-tile="0">
+          <div class="b-label">Featured Thought</div>
+          <div class="b-big">NO FILTER.<br />NO EGO.</div>
+          <p id="tile-0-text">Har kisi ko samjhane ki zaroorat nahi padti — tere jaisa dost bina bole scene samajh leta hai. 2027 me bhi yahi energy!</p>
+          <div class="b-tap">Tap for next quote →</div>
+        </div>
+
+        <div class="b-card b-span-5" data-tile="1">
+          <div class="b-label">Stat Check</div>
+          <div class="b-big" style="color:var(--accent-2);">100%</div>
+          <p id="tile-1-text">Certified bakwaas, zero judgement, aur har crisis me 1 call pe backup.</p>
+          <div class="b-tap">Tap to switch →</div>
+        </div>
+
+        <div class="b-card b-span-4 b-pop-accent3" data-tile="2">
+          <div class="b-label">Manifesting</div>
+          <h3>Big Wins Only 🚀</h3>
+          <p id="tile-2-text">Career, paisa, health, aur peace — iss saal tera har silent effort boom hone wala hai.</p>
+          <div class="b-tap">Tap to switch →</div>
+        </div>
+
+        <div class="b-card b-span-8 b-pop-accent2" data-tile="3">
+          <div class="b-label">Pending Since 2023</div>
+          <h3>Woh Goa / Pahad Wala Trip ✈️</h3>
+          <p id="tile-3-text">Ab sirf WhatsApp poll banake bhoolna mana hai — 2027 me bag pack karke nikalna compulsory hai!</p>
+          <div class="b-tap">Tap to switch →</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUBBER-STAMP DOSTI PACT -->
+    <section id="pact">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Section 03 // Sign It</div>
+          <h2 class="sec-title">2027 Rubber-Stamp Pact</h2>
+        </div>
+        <span id="pact-count" style="font-family:'Syne',sans-serif;font-weight:800;color:var(--accent);">0 / 4 LOCKED</span>
+      </div>
+
+      <div class="pact-grid">
+        <div class="stamp-card" data-p="0">
+          <div class="rubber-stamp">LOCKED ✓</div>
+          <strong>✈️ Real Trip Clause</strong>
+          <span>Iss saal kam se kam 1 trip ya full-day outing 100% confirm!</span>
+        </div>
+        <div class="stamp-card" data-p="1">
+          <div class="rubber-stamp">LOCKED ✓</div>
+          <strong>📞 1-Call Backup</strong>
+          <span>Mushkil time pe bina soche seedha saath khade rehna.</span>
+        </div>
+        <div class="stamp-card" data-p="2">
+          <div class="rubber-stamp">LOCKED ✓</div>
+          <strong>☕ Party &amp; Hype Tax</strong>
+          <span>Chhoti-badi har jeet pe full treat aur hype dena mandatory.</span>
+        </div>
+        <div class="stamp-card" data-p="3">
+          <div class="rubber-stamp">LOCKED ✓</div>
+          <strong>🛡️ Zero-Drama Policy</strong>
+          <span>Toxic logon ko 2026 me chhod ke pure peace me jeena!</span>
+        </div>
+      </div>
+      <div class="pact-progress"><div class="pact-bar" id="pact-bar"></div></div>
+    </section>
+
+    <!-- COLORED GOAL ROCKET LAUNCHER -->
+    <section id="sky">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Section 04 // Sky Pad</div>
+          <h2 class="sec-title">Launch A 2027 Goal Rocket</h2>
+        </div>
+      </div>
+
+      <div class="launch-pad">
+        <div class="vibe-tags" id="vibe-tags">
+          <button type="button" class="v-tag active" data-col="#ffc42e" data-tag="💸 Hustle">💸 Hustle</button>
+          <button type="button" class="v-tag" data-col="#20e3b2" data-tag="✈️ Trip">✈️ Trip</button>
+          <button type="button" class="v-tag" data-col="#ff4d2d" data-tag="💪 Glow-Up">💪 Glow-Up</button>
+          <button type="button" class="v-tag" data-col="#38bdf8" data-tag="😎 Peace">😎 Peace</button>
+        </div>
+
+        <form class="launch-row" id="rocket-form">
+          <input type="text" class="launch-input" id="rocket-input" maxlength="44" placeholder="Write your 2027 goal &amp; blast it into the sky..." autocomplete="off" />
+          <button type="submit" class="btn-brutal">Ignite 🚀</button>
+        </form>
+        <div class="launch-log" id="launch-log">Sky clear hai — apna pehla rocket launch kar!</div>
+        <div class="launch-note">Purely on-screen celebration — aapka goal kahin save ya send nahi hota.</div>
+      </div>
+    </section>
+
+    <!-- BOLD FINALE BANNER -->
+    <section class="finale-banner">
+      <div>
+        <h2>Cheers To Our Best Year Yet! 🥂</h2>
+        <p>Apne saare real doston ko ye vibe share karo — 2027 me sab milke dhamaka karenge!</p>
+      </div>
+      <div class="finale-btns">
+        <button class="btn-dark" id="replay-boom-btn">🎆 Replay Show</button>
+        <button class="btn-dark" id="wa-share-btn">📲 WhatsApp</button>
+        <button class="btn-dark" id="copy-link-btn">🔗 Copy Link</button>
+      </div>
+    </section>
+
+    <footer class="credits">
+      DOSTI.2027 ZINE // MADE FOR REAL ONES ONLY • TAP SKY FOR FIREWORKS
+    </footer>
+  </div>
+
+  <!-- FLOATING BOTTOM DOCK -->
+  <nav class="dock" aria-label="Quick Navigation">
+    <a href="#top">Top</a>
+    <a href="#shayari">Shayari</a>
+    <a href="#bento" class="hide-xs">Bento</a>
+    <a href="#pact">Pact</a>
+    <a href="#sky">Rocket</a>
+    <button id="dock-sound" title="Toggle Audio">🔊</button>
+    <button id="dock-boom" class="dock-boom">🎆</button>
+  </nav>
+
+  <!-- PACT AWARD MODAL -->
+  <div class="modal" id="award-modal">
+    <div class="award-card">
+      <div style="font-size:2.8rem;">🏆🎉</div>
+      <h3>STAMPED &amp; OFFICIAL!</h3>
+      <div class="award-strip">
+        <strong>Best Friend License — 2027</strong><br />
+        Valid 365 days • Zero drama • Lifetime backup guaranteed.<br />
+        Ab date bata, party kab hai? ☕🔥
+      </div>
+      <button class="btn-brutal" id="close-award-btn">Done &amp; Cheers! 🥂</button>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Theme Switcher ----------
+    const THEME_LINES = {
+      pop: 'Saal change hua hai, par apni yaari wahi solid OG hai!',
+      zine: 'Fresh paper, naye goals, aur dosti bilkul bold print me!',
+      acid: '2027 upgraded: full voltage fun, zero toxic glitch!',
+      goa: 'Chill breeze, loud laughs, aur ek pending trip confirm!'
+    };
+    const tChips = document.querySelectorAll('.t-chip');
+    tChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const th = chip.dataset.theme;
+        document.body.dataset.theme = th;
+        tChips.forEach(c => c.classList.toggle('active', c === chip));
+        document.getElementById('theme-tagline').textContent = THEME_LINES[th] || THEME_LINES.pop;
+        launchRocket(cw * (0.25 + Math.random() * 0.5), ch * 0.14, null, '');
+      });
+    });
+
+    // Live Day Stamp
+    const start2027 = new Date('2027-01-01T00:00:00');
+    const diff = Math.floor((Date.now() - start2027) / 86400000) + 1;
+    document.getElementById('day-stamp').textContent = diff >= 1 && diff <= 365 ? `Day ${diff} / 365` : '2027 Live';
+
+    // Toast
+    const toastEl = document.getElementById('toast');
+    let toastT = null;
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastT);
+      toastT = setTimeout(() => toastEl.classList.remove('show'), 2300);
+    }
+
+    // ---------- Crisp Web Audio Pop/Chime Sound ----------
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let actx = null, soundOn = true, loopId = null;
+    const notes = [293.66, 329.63, 392.0, 440.0, 523.25, 587.33];
+    let nIdx = 0;
+
+    function tone(freq, peak = 0.028, dur = 0.85, type = 'triangle') {
+      if (!soundOn || !actx || actx.state !== 'running') return;
+      const now = actx.currentTime;
+      const o = actx.createOscillator();
+      const g = actx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, now);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(peak, now + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      o.connect(g); g.connect(actx.destination);
+      o.start(now); o.stop(now + dur + 0.05);
+    }
+    function startAudio() {
+      if (!actx) actx = new AudioCtx();
+      if (actx.state === 'suspended') actx.resume().catch(() => {});
+      clearInterval(loopId);
+      loopId = setInterval(() => {
+        if (!soundOn) return;
+        tone(notes[nIdx % notes.length], 0.018, 1.1, 'sine');
+        nIdx++;
+      }, 1100);
+    }
+    const dockSound = document.getElementById('dock-sound');
+    dockSound.addEventListener('click', () => {
+      soundOn = !soundOn;
+      dockSound.textContent = soundOn ? '🔊' : '🔇';
+      if (soundOn) { startAudio(); tone(523.25, 0.04, 0.5); }
+    });
+
+    // ---------- FULL-HEIGHT FIREWORKS, ROCKETS & CONFETTI CANVAS ----------
+    const fx = document.getElementById('fx-canvas');
+    const ctx = fx.getContext('2d');
+    let cw = 0, ch = 0, dpr = 1;
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = window.innerWidth; ch = window.innerHeight;
+      fx.width = Math.floor(cw * dpr); fx.height = Math.floor(ch * dpr);
+      fx.style.width = cw + 'px'; fx.style.height = ch + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const rockets = [], sparks = [], confetti = [];
+    const PALETTES = [
+      ['#ffc42e', '#ff4d2d', '#fff7e6', '#20e3b2'],
+      ['#c8ff00', '#00f0ff', '#ff2e93', '#ffffff'],
+      ['#ff9f1c', '#2ec4b6', '#ffbf69', '#fdf6e3'],
+      ['#38bdf8', '#facc15', '#fb7185', '#ffffff']
+    ];
+
+    function launchRocket(tx, ty, colorOverride = null, label = '') {
+      const targetX = tx ?? cw * (0.12 + Math.random() * 0.76);
+      const targetY = Math.max(46, Math.min(ty ?? ch * (0.07 + Math.random() * 0.22), ch * 0.36));
+      const sx = targetX + (Math.random() - 0.5) * 50;
+      const palette = colorOverride
+        ? [colorOverride, '#ffffff', '#ffc42e', colorOverride]
+        : PALETTES[Math.floor(Math.random() * PALETTES.length)];
+      rockets.push({
+        sx, x: sx, sy: ch + 18, y: ch + 18,
+        tx: targetX, ty: targetY,
+        t: 0, dur: 34 + Math.random() * 14,
+        palette, label, trail: []
+      });
+    }
+
+    function explode(x, y, palette, label = '') {
+      tone(notes[Math.floor(Math.random() * notes.length)] * 1.5, 0.025, 0.4, 'triangle');
+      sparks.push({ x, y, r: 8, alpha: 0.9, kind: 'ring', color: palette[0] });
+      const count = 68;
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+        const spd = 2 + Math.random() * 5.8;
+        sparks.push({
+          x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+          r: 2 + Math.random() * 2.4, alpha: 1, decay: 0.011 + Math.random() * 0.01,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          kind: 'spark', trail: []
+        });
+      }
+      if (label) {
+        sparks.push({ x, y, vy: -0.6, alpha: 1, decay: 0.008, color: palette[0], kind: 'label', text: label });
+      }
+    }
+
+    function burstConfetti(x, y, n = 44) {
+      const cols = ['#ffc42e', '#ff4d2d', '#20e3b2', '#38bdf8', '#c8ff00', '#121212'];
+      for (let i = 0; i < n; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 2.2 + Math.random() * 6.4;
+        confetti.push({
+          x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 3,
+          w: 7 + Math.random() * 6, h: 4 + Math.random() * 4,
+          rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.28,
+          color: cols[Math.floor(Math.random() * cols.length)], alpha: 1
+        });
+      }
+    }
+
+    function barrage(waves = 6) {
+      for (let i = 0; i < waves; i++) {
+        setTimeout(() => launchRocket(cw * (0.1 + Math.random() * 0.8), ch * (0.06 + Math.random() * 0.24)), i * 240);
+      }
+    }
+
+    function tickFX() {
+      ctx.clearRect(0, 0, cw, ch);
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.t++;
+        const p = Math.min(1, r.t / r.dur);
+        const e = 1 - Math.pow(1 - p, 2.2);
+        r.x = r.sx + (r.tx - r.sx) * e;
+        r.y = r.sy + (r.ty - r.sy) * e;
+        r.trail.push({ x: r.x, y: r.y });
+        if (r.trail.length > 14) r.trail.shift();
+
+        r.trail.forEach((pt, idx) => {
+          const ratio = idx / r.trail.length;
+          ctx.fillStyle = r.palette[0];
+          ctx.globalAlpha = ratio * 0.85;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 1 + ratio * 2.4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+        if (r.label) {
+          ctx.font = '700 12px "Space Grotesk", sans-serif';
+          ctx.fillStyle = r.palette[0];
+          ctx.textAlign = 'center';
+          ctx.fillText(r.label, r.x, r.y + 18);
+        }
+        if (p >= 1) {
+          explode(r.tx, r.ty, r.palette, r.label);
+          rockets.splice(i, 1);
+        }
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        if (s.kind === 'ring') {
+          s.r += 6.2; s.alpha -= 0.05;
+          if (s.alpha <= 0) { sparks.splice(i, 1); continue; }
+          ctx.save();
+          ctx.globalAlpha = s.alpha;
+          ctx.strokeStyle = s.color;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+          continue;
+        }
+        if (s.kind === 'label') {
+          s.y += s.vy; s.alpha -= s.decay;
+          if (s.alpha <= 0) { sparks.splice(i, 1); continue; }
+          ctx.save();
+          ctx.globalAlpha = s.alpha;
+          ctx.font = '800 17px Syne, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#121212';
+          ctx.fillText(s.text, s.x + 2, s.y + 2);
+          ctx.fillStyle = s.color;
+          ctx.fillText(s.text, s.x, s.y);
+          ctx.restore();
+          continue;
+        }
+        s.trail.push({ x: s.x, y: s.y });
+        if (s.trail.length > 5) s.trail.shift();
+        s.x += s.vx; s.y += s.vy; s.vy += 0.05; s.vx *= 0.982;
+        s.alpha -= s.decay;
+        if (s.alpha <= 0) { sparks.splice(i, 1); continue; }
+        if (s.trail.length > 1) {
+          ctx.save();
+          ctx.strokeStyle = s.color;
+          ctx.globalAlpha = s.alpha * 0.36;
+          ctx.lineWidth = s.r * 0.9;
+          ctx.beginPath(); ctx.moveTo(s.trail[0].x, s.trail[0].y); ctx.lineTo(s.x, s.y); ctx.stroke();
+          ctx.restore();
+        }
+        ctx.save();
+        ctx.globalAlpha = s.alpha;
+        ctx.fillStyle = s.color;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
+        c.x += c.vx; c.y += c.vy; c.vy += 0.16; c.vx *= 0.98;
+        c.rot += c.vr; c.alpha -= 0.013;
+        if (c.alpha <= 0 || c.y > ch + 20) { confetti.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = c.alpha;
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rot);
+        ctx.fillStyle = c.color;
+        ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        ctx.restore();
+      }
+
+      requestAnimationFrame(tickFX);
+    }
+    tickFX();
+
+    // Tap anywhere outside controls to shoot a rocket
+    document.addEventListener('pointerdown', e => {
+      if (document.body.classList.contains('locked')) return;
+      if (e.target.closest('button, a, input, .b-card, .stamp-card, .ticket, .award-card, .dock, .shayari-index')) return;
+      launchRocket(e.clientX, Math.min(e.clientY, ch * 0.45));
+    });
+
+    // Gate open
+    document.getElementById('open-gate-btn').addEventListener('click', () => {
+      document.getElementById('gate').classList.add('exit');
+      document.body.classList.remove('locked');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      startAudio();
+      barrage(7);
+      burstConfetti(cw * 0.5, ch * 0.35, 70);
+    });
+
+    ['hero-boom-btn', 'dock-boom', 'replay-boom-btn'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => {
+        barrage(6);
+        burstConfetti(cw * 0.5, ch * 0.3, 52);
+      });
+    });
+
+    // Ambient occasional rocket
+    setInterval(() => {
+      if (document.body.classList.contains('locked')) return;
+      if (rockets.length < 1 && Math.random() < 0.4) launchRocket();
+    }, 3600);
+
+    // ---------- SHAYARI POSTCARD + INDEX ----------
+    const SHAYARI = [
+      { title: 'Apni OG Gang', tag: 'Real Yaari', text: 'Naya saal aaya hai, par yaar wahi purane chahiye,\nBheed bahot hai duniya me, bas apne thikane chahiye.\nHappy New Year 2027, Mere Dost! 🔥' },
+      { title: 'Full Power 2027', tag: 'Big Wins', text: 'Khushiyon ki baarish ho, success ka aasmaan ho,\nHar mushkil me tera dost tere saath khada ho.\n2027 me itni tarakki ho teri, duniya dekhti reh jaaye! 🚀' },
+      { title: 'Zero Filter Bond', tag: 'Comedy', text: 'Na koi shart hai dosti ki, na koi hisaab hota hai,\nJo bina wajah hassi de de, wohi sabse laajawab hota hai.\nCheers to our crazy yaari in 2027! 😂' },
+      { title: 'Bestie Therapy', tag: 'Support', text: '2026 ne chahe jitne bhi imtihaan liye hon,\nHar stress ke baad teri bakwaas ne mood set kar diya.\nIss saal bhi yahi therapy chalti rahegi! ☕' },
+      { title: 'Wi-Fi Dosti', tag: 'Constant', text: 'Kuch dost zindagi me Wi-Fi jaise hote hain,\nPaas na bhi hon toh signal kabhi weak nahi hota.\nHappy New Year 2027 to my Day-One! 🤝' },
+      { title: 'Same Response', tag: 'Loyalty', text: 'Calendar badlega, taareekh badlegi, saal badlega,\nPar jab tu call karega na yaar…\nMera response aur apna yaarana kabhi nahi badlega! 💯' },
+      { title: 'Bag Pack Karo', tag: 'Trip Pending', text: 'Tere har sapne ko naye saal me pankh lagein,\nJo trip pending hai woh iss saal sach me pakke lagein.\n2027: less drama, more memories! ✈️' },
+      { title: 'Asli Ameeri', tag: 'True Wealth', text: 'Log puchte hain asli ameeri kya hoti hai?\nEk aisa dost jo girne pe bole — "chal uth, dekh lenge!"\nShukriya zindagi me rehne ke liye! 🌟' },
+      { title: 'Swagger Entry', tag: 'Party Mode', text: 'Jo beet gaya usse bye bolte hain,\n2027 ki subah full swagger ke saath kholte hain.\nParty due hai dost, date jaldi fix kar! 🎉' },
+      { title: 'Legend Wish', tag: '2027 Vibe', text: 'Dua hai naye saal me tere chehre pe glow rahe,\nBank balance high aur zero tension flow rahe.\nHappy New Year 2027, Legend! 🏆' }
+    ];
+
+    let sIdx = 0;
+    const pcNum = document.getElementById('pc-num');
+    const pcStamp = document.getElementById('pc-stamp');
+    const pcText = document.getElementById('pc-text');
+    const idxWrap = document.getElementById('shayari-index');
+
+    SHAYARI.forEach((s, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'idx-item' + (i === 0 ? ' active' : '');
+      btn.innerHTML = `<span>${s.title}</span><span class="n">${String(i + 1).padStart(2, '0')}</span>`;
+      btn.addEventListener('click', () => setShayari(i));
+      idxWrap.appendChild(btn);
+    });
+
+    function setShayari(i, anim = true) {
+      sIdx = (i + SHAYARI.length) % SHAYARI.length;
+      const item = SHAYARI[sIdx];
+      document.querySelectorAll('.idx-item').forEach((el, k) => el.classList.toggle('active', k === sIdx));
+      if (!anim) {
+        pcNum.textContent = `#${String(sIdx + 1).padStart(2, '0')} / ${SHAYARI.length}`;
+        pcStamp.textContent = item.tag;
+        pcText.textContent = item.text;
+        return;
+      }
+      pcText.classList.add('fade');
+      setTimeout(() => {
+        pcNum.textContent = `#${String(sIdx + 1).padStart(2, '0')} / ${SHAYARI.length}`;
+        pcStamp.textContent = item.tag;
+        pcText.textContent = item.text;
+        pcText.classList.remove('fade');
+      }, 170);
+    }
+    setShayari(0, false);
+
+    document.getElementById('prev-btn').addEventListener('click', () => { setShayari(sIdx - 1); tone(392, 0.025, 0.35); });
+    document.getElementById('next-btn').addEventListener('click', () => { setShayari(sIdx + 1); tone(440, 0.025, 0.35); });
+    document.getElementById('shuffle-btn').addEventListener('click', () => {
+      let n = Math.floor(Math.random() * SHAYARI.length);
+      if (n === sIdx) n = (n + 1) % SHAYARI.length;
+      setShayari(n);
+      burstConfetti(cw * 0.4, ch * 0.48, 22);
+    });
+    document.getElementById('copy-btn').addEventListener('click', () => {
+      navigator.clipboard?.writeText(SHAYARI[sIdx].text)
+        .then(() => toast('Shayari copied! Status lagao 📋'))
+        .catch(() => toast('Manually copy kar lo bhai!'));
+    });
+
+    // ---------- INTERACTIVE BENTO TILES (CYCLE QUOTES) ----------
+    const BENTO_QUOTES = [
+      [
+        'Har kisi ko samjhane ki zaroorat nahi padti — tere jaisa dost bina bole scene samajh leta hai. 2027 me bhi yahi energy!',
+        'Jo dost teri burai tere muh pe aur tareef peeth peeche kare, wohi asli gem hai. Keep shining!',
+        'Naya saal un doston ke naam jo call utha ke seedha puchte hain — "bol kahan aana hai?"'
+      ],
+      [
+        'Certified bakwaas, zero judgement, aur har crisis me 1 call pe backup.',
+        'Memer level dosti: aadhi baat sirf reels aur stickers se complete ho jaati hai.',
+        'Official rating: 10/10 chaos, 100/10 loyalty!'
+      ],
+      [
+        'Career, paisa, health, aur peace — iss saal tera har silent effort boom hone wala hai.',
+        '2027 me woh sab achieve kar jo logon ko impossible laga tha!',
+        'Small steps daily = massive comeback this year. Full support!'
+      ],
+      [
+        'Ab sirf WhatsApp poll banake bhoolna mana hai — 2027 me bag pack karke nikalna compulsory hai!',
+        'Budget tight ho tab bhi plan pakka rakh — Maggi + hills = best memories!',
+        'Chai ka cup aur sunset spot tera wait kar raha hai. Jaldi date finalize kar!'
+      ]
+    ];
+    const tileIdx = [0, 0, 0, 0];
+    document.querySelectorAll('.b-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const id = Number(card.dataset.tile);
+        tileIdx[id] = (tileIdx[id] + 1) % BENTO_QUOTES[id].length;
+        document.getElementById(`tile-${id}-text`).textContent = BENTO_QUOTES[id][tileIdx[id]];
+        const r = card.getBoundingClientRect();
+        burstConfetti(r.left + r.width / 2, r.top + r.height / 2, 16);
+      });
+    });
+
+    // ---------- RUBBER-STAMP DOSTI PACT ----------
+    const stamped = new Set();
+    let awarded = false;
+    document.querySelectorAll('.stamp-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const id = card.dataset.p;
+        if (stamped.has(id)) {
+          stamped.delete(id);
+          card.classList.remove('stamped');
+        } else {
+          stamped.add(id);
+          card.classList.add('stamped');
+          tone(587.33, 0.035, 0.25, 'square');
+          const r = card.getBoundingClientRect();
+          burstConfetti(r.left + r.width - 44, r.top + 30, 14);
+        }
+        document.getElementById('pact-count').textContent = `${stamped.size} / 4 LOCKED`;
+        document.getElementById('pact-bar').style.width = `${(stamped.size / 4) * 100}%`;
+        if (stamped.size === 4 && !awarded) {
+          awarded = true;
+          barrage(7);
+          burstConfetti(cw * 0.5, ch * 0.4, 80);
+          document.getElementById('award-modal').classList.add('open');
+        }
+      });
+    });
+    document.getElementById('close-award-btn').addEventListener('click', () => {
+      document.getElementById('award-modal').classList.remove('open');
+    });
+
+    // ---------- COLORED GOAL ROCKET LAUNCHER ----------
+    let selCol = '#ffc42e', selTag = '💸 Hustle', launched = 0;
+    document.querySelectorAll('.v-tag').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.v-tag').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selCol = btn.dataset.col;
+        selTag = btn.dataset.tag;
+      });
+    });
+    document.getElementById('rocket-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const inp = document.getElementById('rocket-input');
+      const goal = inp.value.trim() || `${selTag} 2027!`;
+      launchRocket(cw * (0.2 + Math.random() * 0.6), ch * (0.1 + Math.random() * 0.16), selCol, goal.slice(0, 24));
+      launched++;
+      inp.value = '';
+      document.getElementById('launch-log').textContent = `Rocket #${launched} fired: "${goal}" — may it explode into success! 🎆`;
+      toast('Goal rocket launched! 🚀');
+    });
+
+    // ---------- SHARE & COPY LINK ----------
+    document.getElementById('wa-share-btn').addEventListener('click', () => {
+      const url = location.href.startsWith('http') ? `\n\n${location.href}` : '';
+      const msg = encodeURIComponent(`Happy New Year 2027, Bestie! 🎆🔥\n\n${SHAYARI[sIdx].text}${url}`);
+      window.open(`https://wa.me/?text=${msg}`, '_blank', 'noopener');
+    });
+    document.getElementById('copy-link-btn').addEventListener('click', () => {
+      navigator.clipboard?.writeText(location.href)
+        .then(() => toast('Link copied! Bhej de dost ko 🔗'))
+        .catch(() => toast('URL bar se copy kar lo!'));
+    });
+  </script>
+</body>
+</html>
